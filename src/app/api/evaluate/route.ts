@@ -14,6 +14,20 @@ export async function POST(request: Request) {
       );
     }
 
+    if (
+      typeof body.skillLevel !== "number" ||
+      body.skillLevel < 1 ||
+      body.skillLevel > 10 ||
+      typeof body.urgency !== "number" ||
+      body.urgency < 1 ||
+      body.urgency > 10
+    ) {
+      return NextResponse.json(
+        { error: "Valid skillLevel and urgency (1-10) are required" },
+        { status: 400 }
+      );
+    }
+
     // Step 1: Extract criteria via LLM
     const extraction = await extractCriteria(body.description);
 

@@ -41,8 +41,8 @@ describe("calculateVibeScore", () => {
     };
     const result = calculateVibeScore(scores);
     // (8*0.25 + 9*0.20 + 6*0.20 + 9*0.10 + 3*0.10 + 8*0.10 + 3*0.05) * 10
-    // = (2.0 + 1.8 + 1.2 + 0.9 + 0.3 + 0.8 + 0.15) * 10 = 71.5
-    expect(result).toBeCloseTo(71.5, 1);
+    // = (2.0 + 1.8 + 1.2 + 0.9 + 0.3 + 0.8 + 0.15) * 10 = 71.5 → rounds to 72
+    expect(result).toBe(72);
   });
 
   it("returns correct score for e-commerce scenario", () => {
@@ -58,7 +58,7 @@ describe("calculateVibeScore", () => {
     const result = calculateVibeScore(scores);
     // (4*0.25 + 4*0.20 + 2*0.20 + 1*0.10 + 4*0.10 + 5*0.10 + 6*0.05) * 10
     // = (1.0 + 0.8 + 0.4 + 0.1 + 0.4 + 0.5 + 0.3) * 10 = 35
-    expect(result).toBeCloseTo(35, 1);
+    expect(result).toBe(35);
   });
 });
 

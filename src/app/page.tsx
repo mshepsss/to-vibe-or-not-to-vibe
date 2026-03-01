@@ -12,6 +12,7 @@ export default function Home() {
   const [result, setResult] = useState<EvaluationResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [resetKey, setResetKey] = useState(0);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   const handleResult = (newResult: EvaluationResult) => {
@@ -24,6 +25,7 @@ export default function Home() {
   const handleReset = () => {
     setResult(null);
     setError(null);
+    setResetKey((k) => k + 1);
   };
 
   return (
@@ -31,6 +33,7 @@ export default function Home() {
       <div className="max-w-2xl mx-auto px-4 py-16 space-y-12">
         <HeroSection />
         <InputForm
+          key={resetKey}
           onResult={handleResult}
           onLoading={setLoading}
           onError={setError}

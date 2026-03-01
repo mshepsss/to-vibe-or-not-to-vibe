@@ -16,7 +16,7 @@ export const calculateVibeScore = (scores: CriteriaScores): number => {
     weightedSum += vibeFav * weight;
   }
 
-  return Math.round(weightedSum * 100) / 10;
+  return Math.round(weightedSum * 10);
 };
 
 export const getVerdict = (score: number): Verdict => {
